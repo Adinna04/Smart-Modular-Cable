@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Configure | Smart Modular Cable
+  </title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="configure.css">
+
+</head>
+
+
+<body class="config-page">
+
+
+  <!-- ================= NAVBAR ================= -->
+
+  <header class="navbar">
+
+    <a href="index.html" class="brand">
+
+      <span class="brand-mark">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </span>
+
+
+      SMART MODULAR CABLE
+
+    </a>
+
+
+    <div class="config-title">
+
+      CONFIGURATION CONSOLE
+
+    </div>
+
+
+    <a href="index.html" class="back-link">
+
+      ← Back to project
+
+    </a>
+
+  </header>
+
+
+  <!-- ================= MAIN ================= -->
+
+  <main class="config-main">
+
+
+    <!-- HEADER -->
+
+    <div class="config-heading">
+
+      <div>
+
+        <div class="label">
+          PARAMETRIC DESIGN SYSTEM
+        </div>
+
+
+        <h1>
+
+          Configure<br>
+
+          <span>
+            your cable.
+          </span>
+
+        </h1>
+
+      </div>
+
+
+      <div class="config-intro">
+
+        <p>
+
+          Enter your cable parameters.
+          The configuration engine will analyze
+          the requirements and calculate the
+          corresponding mechanical setup.
+
+        </p>
+
+
+        <div class="system-status">
+
+          <span></span>
+
+          CONFIGURATION ENGINE READY
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= CONSOLE ================= -->
+
+    <section class="configuration-console">
+
+
+      <!-- PARAMETERS -->
+
+      <div class="parameters-panel">
+
+
+        <div class="panel-header">
+
+          <div>
+
+            <span>01</span>
+
+            CABLE PARAMETERS
+
+          </div>
+
+
+          <small>
+            INPUT
+          </small>
+
+        </div>
+
+
+        <!-- LENGTH -->
+
+        <div class="parameter">
+
+          <div class="parameter-top">
+
+            <label>
+              CABLE LENGTH
+            </label>
+
+
+            <strong>
+
+              <span id="lengthValue">
+                2.0
+              </span>
+
+              <small>
+                METRES
+              </small>
+
+            </strong>
+
+          </div>
+
+
+          <input type="range" id="lengthSlider" min="0.5" max="10" value="2" step="0.1">
+
+
+          <div class="range-values">
+
+            <span>
+              0.5 m
+            </span>
+
+            <span>
+              10 m
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- THICKNESS -->
+
+        <div class="parameter">
+
+          <div class="parameter-top">
+
+            <label>
+              CABLE THICKNESS
+            </label>
+
+
+            <strong>
+
+              <span id="thicknessValue">
+                5.0
+              </span>
+
+              <small>
+                MM
+              </small>
+
+            </strong>
+
+          </div>
+
+
+          <input type="range" id="thicknessSlider" min="1" max="15" value="5" step="0.5">
+
+
+          <div class="range-values">
+
+            <span>
+              1 mm
+            </span>
+
+            <span>
+              15 mm
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- TYPE -->
+
+        <div class="parameter">
+
+          <div class="parameter-label">
+            CABLE TYPE
+          </div>
+
+
+          <div class="type-options">
+
+            <button class="type-btn active" type="button">
+              USB / DATA
+            </button>
+
+
+            <button class="type-btn" type="button">
+              POWER
+            </button>
+
+
+            <button class="type-btn" type="button">
+              OTHER
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- ANALYZE -->
+
+        <button id="analyzeBtn" class="analyze-button" type="button">
+
+          <span>
+            ANALYZE CABLE
+          </span>
+
+          <b>
+            →
+          </b>
+
+        </button>
+
+      </div>
+
+
+      <!-- PREVIEW -->
+
+      <div class="preview-panel">
+
+
+        <div class="preview-header">
+
+          <div>
+
+            <span>
+              02
+            </span>
+
+            DIGITAL PREVIEW
+
+          </div>
+
+
+          <small>
+            REFERENCE MODEL
+          </small>
+
+        </div>
+
+
+        <div class="cad-preview">
+
+          <div class="cad-grid"></div>
+
+
+          <div class="cad-object">
+
+            <div class="cad-ring outer"></div>
+
+            <div class="cad-ring middle"></div>
+
+            <div class="cad-ring inner"></div>
+
+
+            <div class="cad-core">
+
+              <div></div>
+
+            </div>
+
+          </div>
+
+
+          <div class="cad-axis axis-x"></div>
+
+          <div class="cad-axis axis-y"></div>
+
+
+          <div class="cad-label label-top">
+
+            Ø
+            <span id="previewDiameter">
+              —
+            </span>
+            MM
+
+          </div>
+
+
+          <div class="cad-label label-bottom">
+
+            PARAMETRIC MODEL
+
+          </div>
+
+        </div>
+
+
+        <div class="preview-controls">
+
+          <span>
+            ROTATE
+          </span>
+
+          <span>
+            ZOOM
+          </span>
+
+          <span>
+            EXPLORE
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= AGENT ================= -->
+
+    <section class="agent-section">
+
+
+      <div class="agent-title">
+
+        <div>
+
+          <div class="label">
+            03 — INTELLIGENT ANALYSIS
+          </div>
+
+
+          <h2>
+
+            Configuration<br>
+
+            <span>
+              Agent
+            </span>
+
+          </h2>
+
+        </div>
+
+
+        <p>
+
+          The configuration engine interprets
+          the input parameters and prepares
+          the engineering configuration.
+
+        </p>
+
+      </div>
+
+
+      <div class="agent-console">
+
+
+        <div class="agent-top">
+
+          <div class="agent-icon">
+            ◈
+          </div>
+
+
+          <div>
+
+            <strong>
+              CONFIGURATION ENGINE
+            </strong>
+
+            <small>
+              ENGINEERING ANALYSIS
+            </small>
+
+          </div>
+
+
+          <div class="agent-live">
+
+            ● LIVE
+
+          </div>
+
+        </div>
+
+
+        <div id="agentOutput" class="agent-output">
+
+          <div class="waiting">
+
+            <div class="waiting-circle">
+              ◇
+            </div>
+
+
+            <strong>
+              Waiting for parameters
+            </strong>
+
+
+            <span>
+              Run cable analysis to begin.
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= RESULT ================= -->
+
+    <section id="resultSection" class="configuration-result hidden">
+
+
+      <div class="result-top">
+
+        <div>
+
+          <div class="label">
+            04 — ENGINEERING OUTPUT
+          </div>
+
+
+          <h2>
+
+            Configuration<br>
+
+            <span>
+              ready.
+            </span>
+
+          </h2>
+
+        </div>
+
+
+        <div class="ready">
+
+          ● READY FOR STL
+
+        </div>
+
+      </div>
+
+
+      <div class="result-cards">
+
+
+        <div class="result-card">
+
+          <span>
+            CABLE LENGTH
+          </span>
+
+
+          <strong id="resultLength">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="result-card">
+
+          <span>
+            THICKNESS
+          </span>
+
+
+          <strong id="resultThickness">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="result-card">
+
+          <span>
+            EST. WINDING DIA.
+          </span>
+
+
+          <strong id="resultWinding">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="result-card">
+
+          <span>
+            COMPATIBILITY
+          </span>
+
+
+          <strong class="compatible">
+            PASS
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- GENERATION -->
+
+      <div class="generation-box">
+
+
+        <div>
+
+          <div class="label">
+            05 — STL GENERATION
+          </div>
+
+
+          <h3>
+
+            Generate the<br>
+
+            <span>
+              configured STL.
+            </span>
+
+          </h3>
+
+
+          <p>
+
+            The system will use the three
+            reference STL components as the
+            basis for the configured output.
+
+          </p>
+
+        </div>
+
+
+        <button id="generateBtn" class="generate-button" type="button">
+
+          GENERATE STL
+
+          <span>
+            ↗
+          </span>
+
+        </button>
+
+      </div>
+
+
+      <!-- GENERATED FILE STATUS -->
+
+      <div id="downloadStatus" class="download-status hidden">
+
+        <div class="download-status-icon">
+          ✓
+        </div>
+
+
+        <div>
+
+          <strong>
+            STL FILES READY
+          </strong>
+
+
+          <p>
+            Your three configured reference
+            files have been prepared for download.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <strong>
+      SMART MODULAR CABLE
+    </strong>
+
+
+    <span>
+      CONFIGURATION SYSTEM
+    </span>
+
+
+    <span>
+      2026–2027
+    </span>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
