@@ -1,0 +1,9 @@
+@"
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/**/build/
+.DS_Store
+Thumbs.db
+"@ | Set-Content .gitignore

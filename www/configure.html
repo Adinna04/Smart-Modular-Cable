@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>Configure | Smart Modular Cable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="configure.css">
+</head>
+<body class="config-page">
+
+<header class="navbar">
+  <a href="index.html" class="brand"><span class="brand-mark"><span></span><span></span><span></span></span>SMART MODULAR CABLE</a>
+  <div class="config-title">CONFIGURATION CONSOLE</div>
+  <a href="index.html" class="back-link">← Back</a>
+</header>
+
+<main class="config-main">
+  <section class="config-heading">
+    <div><div class="label">PARAMETRIC DESIGN SYSTEM</div><h1>Configure<br><span>your cable.</span></h1></div>
+    <div class="config-intro">
+      <p>Set your cable length, thickness and type. The system calculates the coil, cover and spring dimensions, shows a live preview, and lets you download each STL part separately.</p>
+      <div class="status"><i></i>CONFIGURATION ENGINE READY</div>
+    </div>
+  </section>
+
+  <section class="console">
+    <div class="params">
+      <div class="ph"><div><span>01</span>CABLE PARAMETERS</div><small>INPUT</small></div>
+
+      <div class="param">
+        <div class="param-top"><label for="lengthSlider">CABLE LENGTH</label><strong><span id="lengthValue">2.0</span> <small>METRES</small></strong></div>
+        <input type="range" id="lengthSlider" min="0.5" max="10" step="0.5" value="2">
+        <div class="range-values"><span>0.5 m</span><span>10 m</span></div>
+      </div>
+
+      <div class="param">
+        <div class="param-top"><label for="thicknessSlider">CABLE THICKNESS</label><strong><span id="thicknessValue">5.0</span> <small>MM</small></strong></div>
+        <input type="range" id="thicknessSlider" min="1" max="12" step="0.5" value="5">
+        <div class="range-values"><span>1 mm</span><span>12 mm</span></div>
+      </div>
+
+      <div class="param">
+        <div class="param-label">CABLE TYPE</div>
+        <div class="types">
+          <button class="type-btn active" type="button">USB / DATA</button>
+          <button class="type-btn" type="button">POWER</button>
+          <button class="type-btn" type="button">OTHER</button>
+        </div>
+      </div>
+
+      <div class="note-box"><strong>Tip</strong>Use the outer thickness of your cable, not the wire size. Thicker cable bends less, so it needs a bigger core.</div>
+      <button id="analyzeBtn" class="analyze-btn" type="button">ANALYZE CABLE →</button>
+    </div>
+
+    <div class="preview">
+      <div class="ph"><div><span>02</span>DIGITAL PREVIEW</div><small>LIVE PROPORTIONS</small></div>
+      <div class="cad">
+        <div class="cad-grid"></div>
+        <div id="cadSvg" class="cad-svg"></div>
+        <div class="cad-label lt">TOP VIEW + SIDE SECTION · LIVE</div>
+        <div class="cad-label ld">COVER Ø <span id="previewDiameter">—</span> MM</div>
+      </div>
+      <div class="chips">
+        <div><small>COVER Ø</small><strong id="chipCover">—</strong></div>
+        <div><small>COIL Ø</small><strong id="chipCoil">—</strong></div>
+        <div><small>CORE Ø</small><strong id="chipCore">—</strong></div>
+        <div><small>COIL WIDTH</small><strong id="chipWidth">—</strong></div>
+        <div><small>TURNS</small><strong id="chipTurns">—</strong></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#40526a"></i>Cover</span>
+        <span><i style="background:var(--cyan)"></i>Coil</span>
+        <span><i style="background:var(--purple)"></i>Core</span>
+        <span><i style="background:var(--orange)"></i>Axle</span>
+        <span><i style="background:linear-gradient(90deg,#35e7ff,#9b6cff)"></i>Cable winding</span>
+      </div>
+      <p>The rings change as you move the sliders, so you can see how length and thickness affect the size.</p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="agent-title">
+      <div><div class="label">03 — ANALYSIS</div><h2>Engineering<br><span>summary.</span></h2></div>
+      <p>The engine applies the four design rules from the home page and lists every dimension it calculated.</p>
+    </div>
+    <div class="agent-box">
+      <div class="agent-top"><div class="agent-icon">◈</div><div><strong>CONFIGURATION ENGINE</strong><small>ENGINEERING ANALYSIS</small></div><div class="live">● LIVE</div></div>
+      <div id="agentOutput" class="agent-out">
+        <div class="waiting"><div class="waiting-circle">◇</div><strong>Waiting for parameters</strong><span>Press “Analyze Cable” to begin.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultSection" class="section-block hidden">
+    <div class="res-top">
+      <div><div class="label">04 — ENGINEERING OUTPUT</div><h2>Configuration<br><span>ready.</span></h2></div>
+      <div class="ready">● READY FOR STL</div>
+    </div>
+    <div class="res-cards">
+      <div class="res-card"><span>CABLE LENGTH</span><strong id="resultLength">—</strong></div>
+      <div class="res-card"><span>THICKNESS</span><strong id="resultThickness">—</strong></div>
+      <div class="res-card"><span>EST. WINDING DIA.</span><strong id="resultWinding">—</strong></div>
+      <div class="res-card"><span>COMPATIBILITY</span><strong class="compatible" id="resultCompat">PASS</strong></div>
+    </div>
+
+    <div class="dl-box">
+      <div class="dl-head">
+        <div><div class="label">05 — STL DOWNLOADS</div><h3>Download the <span>parts you need.</span></h3>
+          <p>Each button builds one part with your current settings. Parts marked “Awaiting file” need their reference STL added to the reference/ folder first.</p></div>
+        <button id="downloadAllBtn" class="all-btn" type="button">DOWNLOAD ALL AVAILABLE ↓</button>
+      </div>
+      <div class="parts">
+        <div class="part-card" data-part="Coil"><span class="badge">CHECKING</span><h4>Coil</h4><p>Winds and holds the cable. Diameter and width follow your cable.</p><button class="dl-btn" type="button">DOWNLOAD COIL ↓</button><div class="part-status"></div></div>
+        <div class="part-card" data-part="Cover"><span class="badge">CHECKING</span><h4>Cover</h4><p>Protective housing around the coil, sized with proper clearance.</p><button class="dl-btn" type="button">DOWNLOAD COVER ↓</button><div class="part-status"></div></div>
+        <div class="part-card" data-part="Spring"><span class="badge">CHECKING</span><h4>Spring</h4><p>Retraction spring, scaled to the calculated core size.</p><button class="dl-btn" type="button">DOWNLOAD SPRING ↓</button><div class="part-status"></div></div>
+        <div class="part-card" data-part="Stand"><span class="badge">CHECKING</span><h4>Stand</h4><p>Holds the unit upright and scales with the cover.</p><button class="dl-btn" type="button">DOWNLOAD STAND ↓</button><div class="part-status"></div></div>
+      </div>
+    </div>
+
+    <div class="read-guide">
+      <h3>How to read these results</h3>
+      <div class="cards c3">
+        <div class="card"><div class="num">CORE Ø</div><p>The smallest circle the cable bends around. Smaller than this can damage the cable.</p></div>
+        <div class="card"><div class="num">WINDING Ø</div><p>The outer size of the wound cable. Longer cable makes it larger, up to a limit.</p></div>
+        <div class="card"><div class="num">CHANNEL WIDTH</div><p>How many cable widths fit side by side. When the diameter reaches its limit, extra length makes the coil wider.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><strong>SMART MODULAR CABLE</strong><span>CONFIGURATION SYSTEM</span><span>2026–2027</span></footer>
+<script src="script.js"></script>
+</body>
+</html>

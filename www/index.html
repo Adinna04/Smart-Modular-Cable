@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>Smart Modular Cable | MDM Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand"><span class="brand-mark"><span></span><span></span><span></span></span>SMART MODULAR CABLE</a>
+  <nav>
+    <a href="#how">Workflow</a><a href="#calc">Calculation</a><a href="#parts">Parts</a><a href="#review">Review Notes</a><a href="#about">About</a>
+  </nav>
+  <a href="configure.html" class="configure-link">Configure ↗</a>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-grid"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <div class="hero-content">
+    <div class="tag">MDM PROJECT · PARAMETRIC DESIGN · 3D PRINTING · 2026–27</div>
+    <h1>SMART<br><span>MODULAR</span><br>CABLE.</h1>
+    <p>A 3D-printed cable organizer that adapts to your cable. Enter the length and thickness, and the system calculates the dimensions and prepares print-ready STL files for every part.</p>
+    <div class="hero-buttons">
+      <a href="configure.html" class="btn-primary">CONFIGURE YOUR CABLE ↗</a>
+      <a href="#how" class="btn-outline">SEE HOW IT WORKS ↓</a>
+    </div>
+    <div class="stats">
+      <div><strong>4</strong><span>PRINTABLE PARTS</span></div>
+      <div><strong>3</strong><span>CABLE TYPES</span></div>
+      <div><strong>0.5–10 m</strong><span>CABLE LENGTH</span></div>
+    </div>
+  </div>
+  <div class="hero-model">
+    <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+    <div class="model-body"><div class="model-inner"></div><div class="model-center"><div></div></div></div>
+    <div class="model-data d1"><span>01</span>COIL + COVER</div>
+    <div class="model-data d2"><span>02</span>SPRING + STAND</div>
+  </div>
+</section>
+
+<section id="intro" class="section">
+  <div class="idx">01 — OVERVIEW</div>
+  <div class="two-col">
+    <div><div class="label">WHAT IS IT?</div><h2>A cable organizer<br>that <em>adapts.</em></h2></div>
+    <div class="description">
+      <p>Loose cables tangle, bend sharply and are hard to carry. Smart Modular Cable stores the extra length by winding it neatly on a coil inside a protective cover, with a spring for retraction and a stand to hold it.</p>
+      <p>Unlike a fixed product, the size is not fixed. A longer or thicker cable gets a bigger coil, calculated from real engineering rules.</p>
+      <div class="strip">
+        <div><span>DESIGN</span>Parametric</div>
+        <div><span>METHOD</span>3D Printing (FDM)</div>
+        <div><span>OUTPUT</span>STL Files</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="idx">02 — THE PROBLEM</div>
+  <div class="cards c2">
+    <div class="card"><div class="num">THE PROBLEM</div><h3>Loose. Tangled. Hard to carry.</h3><p>Fixed-length cables leave extra wire in loops. These loops tangle, get bent too sharply, and can damage the cable over time.</p></div>
+    <div class="card hl"><div class="num">OUR SOLUTION</div><h3>Wind. Protect. Adapt.</h3><p>The extra cable is wound on a coil with a safe bend radius. The cover protects it, and the dimensions change automatically with the cable you choose.</p></div>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <div class="idx">03 — WORKFLOW</div>
+  <div class="sec-head"><div><div class="label">FROM CABLE TO PRINT</div><h2>Five simple <em>steps.</em></h2></div><p>The whole process runs in your browser or on your phone. No server and no CAD software are needed to get the files.</p></div>
+  <div class="cards c5">
+    <div class="card"><div class="ico">⌁</div><div class="num">STEP 01</div><h3>Input</h3><p>Choose cable length, thickness and type.</p></div>
+    <div class="card"><div class="ico">◈</div><div class="num">STEP 02</div><h3>Analyze</h3><p>Formulas calculate the safe core, winding and housing sizes.</p></div>
+    <div class="card"><div class="ico">◇</div><div class="num">STEP 03</div><h3>Preview</h3><p>A live diagram shows the proportions of the design.</p></div>
+    <div class="card"><div class="ico">△</div><div class="num">STEP 04</div><h3>Generate</h3><p>Reference STL models are reshaped to the new dimensions.</p></div>
+    <div class="card"><div class="ico">▣</div><div class="num">STEP 05</div><h3>Print</h3><p>Download each part and print it on any FDM printer.</p></div>
+  </div>
+</section>
+
+<section id="calc" class="section">
+  <div class="idx">04 — HOW THE NUMBERS ARE CALCULATED</div>
+  <div class="sec-head"><div><div class="label">THE ENGINEERING</div><h2>Four rules, <em>one design.</em></h2></div><p>Every size on the configurator comes from these four rules. L is cable length, d is cable thickness.</p></div>
+  <div class="cards c2">
+    <div class="card"><div class="num">RULE 01 · CORE</div><h3>Safe bend radius</h3><div class="formula">core radius = factor × d</div><p>A cable must not bend too sharply. The factor is 5 for USB/data, 6 for power and 8 for other cables.</p><div class="tip">Thicker cable means a bigger core.</div></div>
+    <div class="card"><div class="num">RULE 02 · WINDING</div><h3>Cable volume = coil space</h3><div class="formula">R = √( r₀² + L·d / (4 · 0.7 · layers) )</div><p>The coil must hold the whole cable. 0.7 is the packing factor, because a wound cable never fills the space completely.</p><div class="tip">More layers are added until the diameter is at most 110 mm.</div></div>
+    <div class="card"><div class="num">RULE 03 · COIL</div><h3>Flanges and width</h3><div class="formula">width = layers × d + 1 mm + 2 × 2 mm</div><p>The coil gets a 1.5 mm rim beyond the cable and 2 mm flanges on each side, so the cable stays on the coil.</p></div>
+    <div class="card"><div class="num">RULE 04 · COVER</div><h3>Housing and print check</h3><div class="formula">cover radius = coil radius + 0.5 + 3 mm</div><p>0.5 mm is clearance so the coil spins freely, and 3 mm is the wall. The result is checked against a 220 mm print bed.</p></div>
+  </div>
+</section>
+
+<section id="parts" class="section">
+  <div class="idx">05 — THE PARTS</div>
+  <div class="sec-head"><div><div class="label">MODULAR ASSEMBLY</div><h2>Four parts, <em>printed separately.</em></h2></div><p>Each part has its own STL file, so you can print, replace or reprint only what you need.</p></div>
+  <div class="cards c4">
+    <div class="card"><div class="num">PART 01</div><h3>Coil</h3><p>Holds the wound cable. Its diameter and width change with cable length and thickness.</p></div>
+    <div class="card"><div class="num">PART 02</div><h3>Cover</h3><p>Protective housing around the coil. It grows with the coil to keep the same clearance.</p></div>
+    <div class="card"><div class="num">PART 03</div><h3>Spring</h3><p>Retraction mechanism. It is scaled to fit the calculated core size.</p></div>
+    <div class="card"><div class="num">PART 04</div><h3>Stand</h3><p>Holds the unit upright. It scales together with the cover so it always fits.</p></div>
+  </div>
+</section>
+
+<section id="review" class="section">
+  <div class="idx">06 — REVIEW NOTES</div>
+  <div class="sec-head"><div><div class="label">QUICK EXPLANATIONS</div><h2>Questions you may <em>be asked.</em></h2></div><p>Tap a question to see a short, simple answer.</p></div>
+  <div class="qa">
+    <details open><summary>What problem does this project solve?</summary><p>It organizes extra cable length. Instead of loose loops, the cable is wound safely on a coil. The size adapts to each cable, so one design works for many cables.</p></details>
+    <details><summary>What does "parametric" mean here?</summary><p>The design is controlled by numbers (parameters). Change the length or thickness and every dimension is recalculated, so we do not redraw the model by hand.</p></details>
+    <details><summary>How is the STL file created?</summary><p>The website reads our reference STL files, then stretches the outer radius and width to the calculated values while keeping details like the centre bore and wall thickness unchanged. It then saves a new STL for each part.</p></details>
+    <details><summary>Why is a minimum bend radius used?</summary><p>If a cable is bent tighter than about 5 to 8 times its thickness, the wires inside can be damaged. The core size is chosen to prevent that.</p></details>
+    <details><summary>Why are there four separate downloads?</summary><p>Each part is printed separately and may need a different material or setting. Separate files let you print or replace one part without redoing the rest.</p></details>
+    <details><summary>What are the limitations?</summary><p>The calculation is an estimate. Real cables differ in stiffness and the printed fit depends on printer accuracy, so a test print is recommended. The stand is scaled with the cover from its own reference file.</p></details>
+    <details><summary>What can be improved in future?</summary><p>Adding a 3D preview, more cable types, tolerance settings for different printers, and exact parametric CAD instead of reshaping reference files.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div><div class="label">READY TO TRY IT?</div><h2>Configure your<br><em>own cable system.</em></h2><p>Enter your cable details and download the four STL files.</p></div>
+  <a href="configure.html" class="big-btn">OPEN CONFIGURATOR ↗</a>
+</section>
+
+<section id="about" class="section">
+  <div class="idx">07 — ABOUT</div>
+  <div class="two-col">
+    <div><div class="label">MDM PROJECT · 2026–27</div><h2>Engineering<br>meets <em>3D printing.</em></h2></div>
+    <div class="description">
+      <p>This project combines mechanical design, engineering calculations, a web and Android configuration app, and additive manufacturing.</p>
+      <div class="about-table">
+        <div><span>COURSE</span><strong>MDM – 3D Printing</strong></div>
+        <div><span>DESIGN</span><strong>Parametric Configuration</strong></div>
+        <div><span>MANUFACTURING</span><strong>FDM 3D Printing</strong></div>
+        <div><span>SOFTWARE</span><strong>Web App + Android (Capacitor)</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="team"><span>TEAM</span><p>Abhishek Mule · Tanishka Waghmare · Priti Maruti Talekar · Ajay Ghule · Adinna Thaware</p></div>
+</section>
+</main>
+
+<footer><strong>SMART MODULAR CABLE</strong><span>MDM × PCCOE × 3D PRINTING</span><span>2026–2027</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
